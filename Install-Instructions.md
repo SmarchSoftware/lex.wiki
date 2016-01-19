@@ -1,6 +1,6 @@
 ## Installation
 
-This page is intended for installation, please check out the [Usage Page](https://github.com/SmarchSoftware/lex/wiki/Usage) for more information about usage.
+This page is intended for installation, please check out the [Usage Page](https://github.com/SmarchSoftware/lex/wiki/Usage) for more information about usage(GUI, CRUD). For Lex Usage please check out the [Lex Usage Page](https://github.com/SmarchSoftware/lex/wiki/Lex-Usage).
 
 #### :black_square_button: Composer
 
