@@ -12,7 +12,7 @@ Then use any of the available methods or scopes.
 
 **convert($from, $to = '1', $quantity = '1')**
 
-Converts from one currency type to another currency type. The default _**$to**_ parameter is the row with id 1 in the currency table. The default _**$quantity**_ parameter is for 1 of the $from currency.
+Converts from one currency type to another currency type. The default _**$to**_ parameter is the row with id 1 in the currency table. The default _**$quantity**_ parameter is for 1 of the $from currency. If a specified currency is not-convertible or retired or devalued, this method will return a string informing you of that fact instead of a value.
 
     Lex::convert('Dollar') // returns 100
 
@@ -20,11 +20,18 @@ The following will convert 4 Dollars to quarters.
 
     Lex::convert('Dollar', 'Quarter', 4); // returns 16
 
+The following will not convert as "Black Crystals" are not available for conversion.
+
+    Lex::convert('Black Crystals') // returns "Black Crystals are not convertible."
+
+The following will not convert as "Red Crystals" have been retired and devalued.
+
+    Lex::convert('Red Crystals') // returns "Black Crystals is devalued and worthless. (Originally : 25000000)'
 ---
 
 **convertToBase($from, $quantity = '1')**
 
-Lex will attempt to convert to base using slug _(see [Create](https://github.com/SmarchSoftware/lex/wiki/Usage#create-currency) documentation)_ or lowest available valued currency.
+Lex will attempt to convert to base using slug _(see [Create](https://github.com/SmarchSoftware/lex/wiki/Usage#create-currency) documentation)_ or lowest available valued currency. This will return the same values as "convert" (above).
 
     Lex::convertToBase('Dollar', 2); // returns 200
 
@@ -32,7 +39,7 @@ Lex will attempt to convert to base using slug _(see [Create](https://github.com
 
 **value($cur)**
 
-Returns the base value of the currency type provided.
+Returns the base value of the currency type provided. Will also return the value of non-convertible currencies but will return the same strings as above for _retired_ or _devalued_ currencies.
 
     Lex::value('Gold') // returns 111000.
 
