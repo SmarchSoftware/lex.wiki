@@ -103,7 +103,11 @@ From the index page you will be able to click on the Delete button for that curr
 
 > :hand: **NOTE** In the image above, the Delete button is coloured red and is the last in the group.
 
-If you click that button, you will need to confirm that you want to delete the currency.
+### **If you click that button, your currency will be deleted.**
+
+> :bulb: TIP - You should probably have some method in your master layout that requires confirmation of a delete.
+
+For example, if you are using the [SmarchSoftware\Watchtower](https://github.com/SmarchSoftware/Watchtower) packaged layouts, you will need to confirm that you want to delete the currency.
 
 ![](http://i.imgur.com/7hMVEZv.png)
 
