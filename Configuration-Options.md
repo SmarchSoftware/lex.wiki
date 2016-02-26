@@ -3,6 +3,8 @@ The Lex config file (<yourwebroot>\config\lex.php) is meant to give you control 
 * [Access Control](#access-control)
 * [Miscellaneous](#miscellaneous)
 * [Views](#views)
+* [Route](#route)
+* [Characters](#characters)
 
 ***
 
@@ -68,6 +70,8 @@ The next five acl options (index, create, show, edit, destory) will related to y
      | 'show' is to view individual currencies.
      | 'edit' is to change existing currencies.
      | 'destroy' is to delete existing currencies.
+     | 'cume_view' is to view cumulative totals.
+     | 'cume_edit' is to update cumulative totals.
      |
      */  
     'acl' => [
@@ -77,7 +81,9 @@ The next five acl options (index, create, show, edit, destory) will related to y
          'create'    => 'lex.create',
          'show'      => 'lex.show',
          'edit'      => 'lex.edit',
-         'destroy'   => 'lex.destroy'       
+         'destroy'   => 'lex.destroy' ,
+         'cume_view' => 'lex.cumulative.view',
+         'cume_edit' => 'lex.cumulative.edit'      
      ],
 
 
@@ -107,3 +113,73 @@ For example, if you have a view for unauthorized users to see, you would simply 
     ],
 
 If you don't have anything created yet or are happy with the ones provided you don't need to make any changes to this section.
+
+***
+
+### Route
+
+This is where you can set your route options for the routes that come with the Lex package
+
+    /*
+    |--------------------------------------------------------------------------
+    | Route Options
+    |--------------------------------------------------------------------------
+    | Prefix :
+    |-------------------------
+    |
+    | If you want to prefix all your lex routes, enter the prefix here.
+    | https://laravel.com/docs/5.2/routing#route-group-prefixes for info.
+    | 
+    | i.e 'route_prefix' => 'admin' will change your urls to look
+    | like 'http://<yoursite>/admin/lex/create' instead of
+    | 'http://<yoursite>/lex/create'. Default is none.
+    |
+    |-------------------------
+    | Middleware :
+    |-------------------------
+    | An array of middlewares you wish to pass in to the group. Laravel 5.2
+    | by default requires that the "web" middleware be use for any routes
+    | that need access to session (or 'logged in' won't stay that way.)
+    |
+    | Laravel 5.1 uses "auth" for authentication so that gets passed.
+    |
+    |-------------------------
+    | As :
+    |-------------------------
+    | If you want to use something other than "lex" in your named routes
+    | you can specify it here.
+    |
+    */
+    'route' => [
+        'prefix'    => '',
+        'as'        => 'lex.',
+        'middleware'=> (str_contains( app()->version(), '5.2') ? ['web'] : ['auth'])
+    ],
+
+
+***
+
+### Characters
+    /*
+    |--------------------------------------------------------------------------
+    | Implementation options
+    |--------------------------------------------------------------------------
+    |
+    | By default, lex will use your users table as its relationship. If you
+    | have a different table / key / pivot-field-name you want to use,
+    | specify it here. If you decide to change tables AFTER you have
+    | run the migrations you will need to delete the table and run
+    | the migration again. Or manually alter the pivot table.
+    |
+    */ 
+    'characters' => [
+        'table' => 'users',
+        'key'   => 'id',
+        'pivot' => 'user_id'
+    ]
+
+> :hand: NOTE: If you decide, after running the migrations, that you would rather use a "characters" table and a "character_id" pivot, you will need to either
+>
+> 1. Delete the existing character_currency table and remove the reference from the migrations table and then run the migrations again OR
+>
+> 2. Manually alter the character_currency table to reflect the changes in your characters section of the config.
