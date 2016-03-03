@@ -3,6 +3,7 @@
 * [Show](#show-currency)
 * [Edit](#edit-currency)
 * [Destroy](#destroy-currency)
+* [Totals](#totals)
 
 ***
 
@@ -10,11 +11,13 @@
 
 > If you have ACL enabled, you will need the 'lex.acl.index' permission to view this page.
 
-By default pagination is set to 15 items. [[Lex Configuration|Configuration Options]] will allow you to change that value for the currencies.
+By default pagination is set to 15 items. [[Lex Configuration|Configuration Options]] will allow you to change that value for the currencies. You can click on the "Name" or "Base Value" table headers to change the sort.
 
-![](http://i.imgur.com/lY3gm3D.png)
+![](http://i.imgur.com/R5AOoN4.png)
 
-> :bulb: **Tip** Currency with the slug of "base" defined will be marked with a green "money" icon. Otherwise, if no currency has a slug of "base", your currency with the lowest base_value and available = 1 will be your base value. If more than one currency is available with identical base_values, the first one found _(lowest ID)_ will be used.
+> :bulb: **Tip** Currency with the slug of "common" will be marked with the leaf. Otherwise, if no currency has a slug of "common", your currency with the highest base_value and available = 1 and convertible = 1 will be your common value. If more than one "common" currency is available with identical base_values, the first one found will be used.
+> 
+> :bulb: **Tip** Currency with the slug of "base" defined will be marked with a "money" icon. Otherwise, if no currency has a slug of "base", your currency with the lowest base_value and available = 1 and convertible = 1 will be your base value. If more than one currency is available with identical base_values, the first one found _(lowest ID)_ will be used.
 
 ***
 
@@ -112,3 +115,23 @@ For example, if you are using the [SmarchSoftware\Watchtower](https://github.com
 ![](http://i.imgur.com/7hMVEZv.png)
 
 > :hand: **NOTE** If you confirm and delete the currency, it is gone. There is no going back.
+***
+
+### Totals
+> If you have ACL enabled, you will need the 'lex.cumulative.view' permission to access this page and 'lex.cumulative.edit' to make any changes to the cumulative currency totals.
+
+From the index page you will be able to click on the Totals button for any given currency. _(In the following image it is the third available button and it is coloured green)_
+
+![](http://i.imgur.com/R5AOoN4.png)
+
+That will take you to a page where you can see which characters/users of your app that have that currency and the cumulative totals of that currency. 
+
+![](http://i.imgur.com/w2lPU7i.png)
+> :hand: **NOTE** By default the list of accounts is not visible. You have to click the "View Accounts" button in the upper right hand side to expose them.
+
+You will also be able to add/remove the currency from your characters/users as well on the bottom half of the page.
+
+![](http://i.imgur.com/SHi19ta.png)
+
+> :hand: **NOTE** By default the "Select All" checkbox is selected. To expose and choose individual accounts, you will need to deselect that checkbox.
+
