@@ -31,9 +31,17 @@ The following will not convert as "Red Crystals" have been retired and devalued.
 
 **convertToBase($from, $quantity = '1')**
 
-Lex will attempt to convert to base using slug _(see [Create](https://github.com/SmarchSoftware/lex/wiki/Usage#create-currency) documentation)_ or lowest available valued currency. This will return the same values as "convert" (above).
+Lex will attempt to convert to base using slug "base" _(see [Create](https://github.com/SmarchSoftware/lex/wiki/Usage#create-currency) documentation)_ or lowest available valued currency. This will return the same values as "convert" (above).
 
     Lex::convertToBase('Dollar', 2); // returns 200
+
+---
+
+**convertToCommon($from, $quantity = '1')**
+
+Lex will attempt to convert to your common currency using slug "common" or highest valued currency that is both available and convertible.
+
+    Lex::convertToCommon('Nickels', 40); // returns 2 Dollars
 
 ---
 
@@ -42,6 +50,18 @@ Lex will attempt to convert to base using slug _(see [Create](https://github.com
 Returns the base value of the currency type provided. Will also return the value of non-convertible currencies but will return the same strings as above for _retired_ or _devalued_ currencies.
 
     Lex::value('Gold') // returns 111000.
+
+---
+
+**getBaseCurrency()**
+
+Returns the base currency object.
+
+---
+
+**getCommonCurrency()**
+
+Returns the common currency object.
 
 ---
 
